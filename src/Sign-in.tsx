@@ -1,12 +1,63 @@
 import { useState, type FormEvent } from "react";
+import { useNavigate } from "react-router";
+import axios from "axios";
+import api from "./lib/api";
+import { useAuth } from "./context/AuthContext";
 
-function SignIn() {
+export default function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    // Axios orqali backendga request yuboramiz.
-  };
+
+    const formData = new FormData(event.currentTarget);
+
+    const loginValue = String(formData.get("login") || "").trim();
+    const password = String(formData.get("password") || "");
+
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await api.post("/auth/sign-in", {
+        login: 'Superadmin',
+        password: "Superadmin1!",
+      }, {
+        withCredentials: true
+      });
+      console.log(response);
+      const permissions = response.data?.permissions;
+
+      if (
+        !Array.isArray(permissions) ||
+        !permissions.every((item: unknown) => typeof item === "string")
+      ) {
+        throw new Error("Serverdan permission ma'lumotlari noto'g'ri keldi.");
+      }
+
+      login(permissions);
+      navigate("/main", { replace: true });
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        setError(
+          error.response?.data?.message || "Username yoki parol noto'g'ri.",
+        );
+      } else {
+        setError(
+          error instanceof Error
+            ? error.message
+            : "Kutilmagan xatolik yuz berdi.",
+        );
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
 
   const alphabet = [
     ["A", "B", "C", "D"],
@@ -25,6 +76,7 @@ function SignIn() {
       <section className="hidden min-h-screen w-[51.2%] bg-[#0D7061] px-[9%] py-16 text-white md:flex">
         <div className="mx-auto flex w-full max-w-147.5 flex-col">
           <h2 className="mb-5 text-[27px] font-bold">Lug'at</h2>
+
           <div className="flex flex-1 flex-col justify-between">
             {alphabet.map((row, index) => (
               <div
@@ -53,7 +105,6 @@ function SignIn() {
         </div>
       </section>
 
-      {/* RIGHT SECTION */}
       <section className="flex min-h-screen w-full items-center justify-center bg-white px-6 py-10 md:w-[48.8%] md:px-10">
         <div className="w-full max-w-114">
           <h1 className="mb-2 text-[40px] font-bold text-[#151C2E]">Salom!</h1>
@@ -63,24 +114,22 @@ function SignIn() {
           </p>
 
           <form onSubmit={handleSubmit}>
-            {/* LOGIN */}
             <div className="mb-7 flex flex-col gap-2">
               <label htmlFor="login" className="text-[17px] text-[#384255]">
-                Login
+                Username
               </label>
 
               <input
                 id="login"
                 name="login"
                 type="text"
-                placeholder="login"
+                placeholder="username"
                 autoComplete="username"
                 required
                 className="h-15.75 w-full rounded-full border border-[#A8B1C0] px-6.5 text-[17px] text-[#252C3B] outline-none transition-colors focus:border-[#0D7061]"
               />
             </div>
 
-            {/* PASSWORD */}
             <div className="mb-7 flex flex-col gap-2">
               <label htmlFor="password" className="text-[17px] text-[#384255]">
                 Parol
@@ -99,7 +148,7 @@ function SignIn() {
 
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
+                  onClick={() => setShowPassword((previous) => !previous)}
                   aria-label="Parolni ko'rsatish yoki yashirish"
                   className="absolute right-5 top-1/2 -translate-y-1/2 text-[#596477]"
                 >
@@ -132,12 +181,14 @@ function SignIn() {
               </div>
             </div>
 
-            {/* SUBMIT */}
+            {error && <p className="mb-4 text-sm text-red-500">{error}</p>}
+
             <button
               type="submit"
-              className="h-15.75 w-full rounded-full bg-[#0D7061] text-[19px] font-semibold text-white transition-colors hover:bg-[#095C50] active:scale-[0.99]"
+              disabled={loading}
+              className="h-15.75 w-full rounded-full bg-[#0D7061] text-[19px] font-semibold text-white transition-colors hover:bg-[#095C50] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Kirish
+              {loading ? "Kirilmoqda..." : "Kirish"}
             </button>
           </form>
 
@@ -149,5 +200,3 @@ function SignIn() {
     </main>
   );
 }
-
-export default SignIn;
