@@ -25,8 +25,8 @@ export default function SignIn() {
 
     try {
       const response = await api.post("/auth/sign-in", {
-        login: 'Superadmin',
-        password: "Superadmin1!",
+        login: loginValue,
+        password
       }, {
         withCredentials: true
       });
