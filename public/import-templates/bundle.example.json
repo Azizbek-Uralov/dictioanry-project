@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "languages": [
+    {
+      "title": "Turkish",
+      "nativeTitle": "Türkçe",
+      "shortCode": "tr",
+      "isRtl": false
+    }
+  ],
+  "partsOfSpeech": [
+    {
+      "language": "tr",
+      "title": "Isim",
+      "shortTitle": "is.",
+      "description": "Varlıkları ve kavramları karşılayan sözcük.",
+      "position": 1
+    }
+  ],
+  "propertyCategories": [
+    {
+      "language": "tr",
+      "title": "Sayi",
+      "description": "Tekil ve çoğul durumu",
+      "isMutuallyExclusive": true,
+      "position": 1,
+      "partsOfSpeech": ["Isim"],
+      "properties": [
+        { "value": "tekil", "position": 1 },
+        { "value": "cogul", "position": 2 }
+      ]
+    }
+  ],
+  "pronunciationCategories": [
+    {
+      "language": "tr",
+      "title": "IPA",
+      "description": "International Phonetic Alphabet",
+      "position": 1
+    }
+  ],
+  "dictionaries": [
+    {
+      "title": "Turkish–Uzbek",
+      "description": "Turkcha-o'zbekcha o'quv lug'ati",
+      "sourceLanguage": "tr",
+      "targetLanguage": "uz",
+      "isActive": true
+    }
+  ],
+  "words": [
+    {
+      "dictionary": "Turkish–Uzbek",
+      "value": "kitap",
+      "partOfSpeech": "Isim",
+      "pronunciations": [
+        { "category": "IPA", "value": "/ciˈtap/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "kitob",
+          "value": "O'qish uchun bosma nashr.",
+          "cefrLevel": "a1",
+          "position": 1,
+          "examples": [
+            { "value": "Her gün bir kitap okurum.", "usage": "neutral" }
+          ]
+        }
+      ]
+    }
+  ]
+}

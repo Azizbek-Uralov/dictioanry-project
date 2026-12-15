@@ -1,87 +1,121 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
-
-interface AuthContextType {
-  permissions: string[];
-  isAuthenticated: boolean;
-  loading: boolean;
-  login: (permissions: string[]) => void;
-  logout: () => void;
-  hasPermission: (permission: string) => boolean;
-}
-
-const AuthContext = createContext<AuthContextType | null>(null);
+import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { registerAuthHandlers } from "../api/client";
+import { authApi } from "../api/endpoints";
+import type { UserProfile } from "../types/api";
+import { AuthContext } from "./auth-context";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<UserProfile | null>(null);
   const [permissions, setPermissions] = useState<string[]>([]);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  const clearSession = useCallback(() => {
+    setUser(null);
+    setPermissions([]);
+  }, []);
+
+  const refreshProfile = useCallback(async () => {
+    const profile = await authApi.me();
+    setUser(profile);
+    setPermissions(Array.isArray(profile.permissions) ? profile.permissions : []);
+  }, []);
+
   useEffect(() => {
-    const savedPermissions = localStorage.getItem("permissions");
+    registerAuthHandlers({
+      onPermissionsRefreshed: (nextPermissions) => {
+        setPermissions(nextPermissions);
+      },
+      onUnauthorized: () => {
+        clearSession();
+      },
+    });
+  }, [clearSession]);
 
-    if (savedPermissions) {
+  useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
+
+    async function bootstrap() {
       try {
-        const parsed: unknown = JSON.parse(savedPermissions);
-
-        if (
-          Array.isArray(parsed) &&
-          parsed.every((item) => typeof item === "string")
-        ) {
-          setPermissions(parsed);
-          setIsAuthenticated(true);
-        }
+        const profile = await authApi.me(controller.signal);
+        if (!active) return;
+        setUser(profile);
+        setPermissions(
+          Array.isArray(profile.permissions) ? profile.permissions : [],
+        );
       } catch {
-        localStorage.removeItem("permissions");
+        if (!active || controller.signal.aborted) return;
+        clearSession();
+      } finally {
+        if (active) setLoading(false);
       }
     }
 
-    setLoading(false);
+    void bootstrap();
+
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [clearSession]);
+
+  const signIn = useCallback(async (login: string, password: string) => {
+    const result = await authApi.signIn(login, password);
+    const nextPermissions = Array.isArray(result.permissions)
+      ? result.permissions
+      : [];
+    setPermissions(nextPermissions);
+    try {
+      const profile = await authApi.me();
+      setUser(profile);
+      if (Array.isArray(profile.permissions)) {
+        setPermissions(profile.permissions);
+        return profile.permissions;
+      }
+    } catch {
+      // signIn allaqachon permissions qaytardi
+    }
+    return nextPermissions;
   }, []);
 
-  function login(newPermissions: string[]) {
-    setPermissions(newPermissions);
-    setIsAuthenticated(true);
-    localStorage.setItem("permissions", JSON.stringify(newPermissions));
-  }
+  const signOut = useCallback(async () => {
+    try {
+      await authApi.signOut();
+    } catch {
+      // cookie muddati tugagan bo'lsa ham mahalliy sessiyani tozalaymiz
+    } finally {
+      clearSession();
+    }
+  }, [clearSession]);
 
-  function logout() {
-    setPermissions([]);
-    setIsAuthenticated(false);
-    localStorage.removeItem("permissions");
-  }
+  const can = useCallback(
+    (permission: string) => permissions.includes(permission),
+    [permissions],
+  );
 
-  function hasPermission(permission: string) {
-    return permissions.includes(permission);
-  }
+  const canAny = useCallback(
+    (requiredPermissions: readonly string[]) =>
+      requiredPermissions.some((p) => permissions.includes(p)),
+    [permissions],
+  );
+
+  const isAuthenticated = user !== null || permissions.length > 0;
 
   return (
     <AuthContext.Provider
       value={{
+        user,
         permissions,
         isAuthenticated,
         loading,
-        login,
-        logout,
-        hasPermission,
+        signIn,
+        signOut,
+        refreshProfile,
+        can,
+        canAny,
       }}
     >
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error("useAuth must be used inside AuthProvider");
-  }
-
-  return context;
 }

@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "words": [
+    {
+      "dictionary": "English–Uzbek",
+      "value": "algorithm",
+      "partOfSpeech": "Noun",
+      "pronunciations": [
+        { "category": "IPA", "value": "/ˈæl.ɡə.rɪ.ðəm/", "audio": null },
+        { "category": "British", "value": "AL-guh-ri-thuhm", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "algoritm",
+          "value": "Muammoni yechish uchun aniq ketma-ket amallar tartibi.",
+          "cefrLevel": "b2",
+          "position": 1,
+          "examples": [
+            { "value": "This algorithm sorts numbers quickly.", "usage": "formal" }
+          ]
+        },
+        {
+          "shortValue": "hisoblash qoidasi",
+          "value": "Dasturlashda qo'llaniladigan hisoblash usuli.",
+          "cefrLevel": "c1",
+          "position": 2,
+          "examples": [
+            { "value": "We wrote a faster search algorithm.", "usage": "neutral" }
+          ]
+        }
+      ]
+    },
+    {
+      "dictionary": "English–Uzbek",
+      "value": "compile",
+      "partOfSpeech": "Verb",
+      "pronunciations": [
+        { "category": "IPA", "value": "/kəmˈpaɪl/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "kompilyatsiya qilmoq",
+          "value": "Dastur kodini mashina kodiga aylantirmoq.",
+          "cefrLevel": "b2",
+          "examples": [
+            { "value": "The project compiled without errors.", "usage": "neutral" }
+          ]
+        }
+      ]
+    },
+    {
+      "dictionary": "English–Uzbek",
+      "value": "library",
+      "partOfSpeech": "Noun",
+      "pronunciations": [
+        { "category": "IPA", "value": "/ˈlaɪ.brər.i/", "audio": null },
+        { "category": "American", "value": "/ˈlaɪ.brer.i/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "kutubxona",
+          "value": "Kitoblar saqlanadigan va o'qiladigan joy.",
+          "cefrLevel": "a1",
+          "examples": [
+            { "value": "She borrowed two books from the library.", "usage": "neutral" }
+          ]
+        }
+      ]
+    },
+    {
+      "dictionary": "English–Uzbek",
+      "value": "network",
+      "partOfSpeech": "Noun",
+      "pronunciations": [
+        { "category": "IPA", "value": "/ˈnet.wɜːk/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "tarmoq",
+          "value": "O'zaro bog'langan kompyuterlar yoki tugunlar tizimi.",
+          "cefrLevel": "b1",
+          "examples": [
+            { "value": "The office network is very fast.", "usage": "neutral" }
+          ]
+        }
+      ]
+    },
+    {
+      "dictionary": "English–Uzbek",
+      "value": "protocol",
+      "partOfSpeech": "Noun",
+      "pronunciations": [
+        { "category": "IPA", "value": "/ˈprəʊ.tə.kɒl/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "protokol",
+          "value": "Ma'lumot almashish qoidalari to'plami.",
+          "cefrLevel": "b2",
+          "examples": [
+            { "value": "HTTP is a web communication protocol.", "usage": "formal" }
+          ]
+        }
+      ]
+    },
+    {
+      "dictionary": "English–Uzbek",
+      "value": "query",
+      "partOfSpeech": "Noun",
+      "pronunciations": [
+        { "category": "IPA", "value": "/ˈkwɪə.ri/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "so'rov",
+          "value": "Ma'lumotlar bazasidan ma'lumot olish uchun yuboriladigan buyruq.",
+          "cefrLevel": "b2",
+          "examples": [
+            { "value": "The SQL query returned ten rows.", "usage": "neutral" }
+          ]
+        }
+      ]
+    },
+    {
+      "dictionary": "English–Uzbek",
+      "value": "reliable",
+      "partOfSpeech": "Adjective",
+      "pronunciations": [
+        { "category": "IPA", "value": "/rɪˈlaɪ.ə.bəl/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "ishonchli",
+          "value": "Barqaror va xatosiz ishlaydigan.",
+          "cefrLevel": "b1",
+          "examples": [
+            { "value": "We need a reliable internet connection.", "usage": "neutral" }
+          ]
+        }
+      ]
+    },
+    {
+      "dictionary": "English–Uzbek",
+      "value": "syntax",
+      "partOfSpeech": "Noun",
+      "pronunciations": [
+        { "category": "IPA", "value": "/ˈsɪn.tæks/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "sintaksis",
+          "value": "Til yoki dasturlash tilida tuzilish qoidalari.",
+          "cefrLevel": "b2",
+          "examples": [
+            { "value": "Check the JSON syntax before uploading.", "usage": "neutral" }
+          ]
+        }
+      ]
+    },
+    {
+      "dictionary": "English–Uzbek",
+      "value": "validate",
+      "partOfSpeech": "Verb",
+      "pronunciations": [
+        { "category": "IPA", "value": "/ˈvæl.ɪ.deɪt/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "tekshirmoq",
+          "value": "Ma'lumotning to'g'riligini va mosligini tekshirib chiqmoq.",
+          "cefrLevel": "b2",
+          "examples": [
+            { "value": "Always validate user input on the server.", "usage": "formal" }
+          ]
+        }
+      ]
+    },
+    {
+      "dictionary": "English–Uzbek",
+      "value": "variable",
+      "partOfSpeech": "Noun",
+      "pronunciations": [
+        { "category": "IPA", "value": "/ˈveə.ri.ə.bəl/", "audio": null },
+        { "category": "American", "value": "/ˈver.i.ə.bəl/", "audio": null }
+      ],
+      "meanings": [
+        {
+          "shortValue": "o'zgaruvchi",
+          "value": "Dasturda qiymat saqlash uchun nomlangan xotira joyi.",
+          "cefrLevel": "b1",
+          "examples": [
+            { "value": "Declare the variable before using it.", "usage": "neutral" }
+          ]
+        }
+      ]
+    }
+  ]
+}
