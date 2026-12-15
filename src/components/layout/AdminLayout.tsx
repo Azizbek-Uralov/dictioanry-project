@@ -160,7 +160,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen w-full bg-[#F1F5F9]">
       {/* Desktop sidebar */}
-      <aside className="hidden w-[260px] shrink-0 lg:block">
+      <aside className="hidden w-65 shrink-0 lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
@@ -171,7 +171,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
             className="fixed inset-0 bg-[#0F172A]/55"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 h-full w-[260px] shrink-0">
+          <aside className="relative z-10 h-full w-65 shrink-0">
             {sidebarContent}
           </aside>
         </div>
@@ -203,7 +203,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           <div className="flex items-center gap-3">
             <Link
               to="/profile"
-              className="flex min-h-[44px] items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 transition hover:bg-slate-100"
+              className="flex min-h-11 items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 transition hover:bg-slate-100"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2F55D4] text-xs font-semibold text-white">
                 {initial}
@@ -216,7 +216,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => void handleSignOut()}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] border border-[#E2E8F0] px-3.5 text-sm font-medium text-[#0F172A] transition hover:bg-red-50 hover:text-[#B91C1C]"
+              className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-[#E2E8F0] px-3.5 text-sm font-medium text-[#0F172A] transition hover:bg-red-50 hover:text-[#B91C1C]"
             >
               Chiqish
             </button>
